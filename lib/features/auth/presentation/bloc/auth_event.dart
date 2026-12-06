@@ -10,6 +10,8 @@ sealed class AuthEvent with _$AuthEvent {
     required String password
   }) = AuthLoginRequested;
 
+  const factory AuthEvent.googleLoginRequested() = AuthGoogleLoginRequested;
+
   const factory AuthEvent.registerRequested({
     required String name,
     required String email,

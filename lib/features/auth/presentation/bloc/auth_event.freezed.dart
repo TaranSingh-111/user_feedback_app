@@ -55,11 +55,12 @@ extension AuthEventPatterns on AuthEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AuthLoginRequested value)?  loginRequested,TResult Function( AuthRegisterRequested value)?  registerRequested,TResult Function( AuthLogoutRequested value)?  logoutRequested,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AuthLoginRequested value)?  loginRequested,TResult Function( AuthGoogleLoginRequested value)?  googleLoginRequested,TResult Function( AuthRegisterRequested value)?  registerRequested,TResult Function( AuthLogoutRequested value)?  logoutRequested,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case AuthLoginRequested() when loginRequested != null:
-return loginRequested(_that);case AuthRegisterRequested() when registerRequested != null:
+return loginRequested(_that);case AuthGoogleLoginRequested() when googleLoginRequested != null:
+return googleLoginRequested(_that);case AuthRegisterRequested() when registerRequested != null:
 return registerRequested(_that);case AuthLogoutRequested() when logoutRequested != null:
 return logoutRequested(_that);case _:
   return orElse();
@@ -79,11 +80,12 @@ return logoutRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AuthLoginRequested value)  loginRequested,required TResult Function( AuthRegisterRequested value)  registerRequested,required TResult Function( AuthLogoutRequested value)  logoutRequested,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AuthLoginRequested value)  loginRequested,required TResult Function( AuthGoogleLoginRequested value)  googleLoginRequested,required TResult Function( AuthRegisterRequested value)  registerRequested,required TResult Function( AuthLogoutRequested value)  logoutRequested,}){
 final _that = this;
 switch (_that) {
 case AuthLoginRequested():
-return loginRequested(_that);case AuthRegisterRequested():
+return loginRequested(_that);case AuthGoogleLoginRequested():
+return googleLoginRequested(_that);case AuthRegisterRequested():
 return registerRequested(_that);case AuthLogoutRequested():
 return logoutRequested(_that);}
 }
@@ -99,11 +101,12 @@ return logoutRequested(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AuthLoginRequested value)?  loginRequested,TResult? Function( AuthRegisterRequested value)?  registerRequested,TResult? Function( AuthLogoutRequested value)?  logoutRequested,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AuthLoginRequested value)?  loginRequested,TResult? Function( AuthGoogleLoginRequested value)?  googleLoginRequested,TResult? Function( AuthRegisterRequested value)?  registerRequested,TResult? Function( AuthLogoutRequested value)?  logoutRequested,}){
 final _that = this;
 switch (_that) {
 case AuthLoginRequested() when loginRequested != null:
-return loginRequested(_that);case AuthRegisterRequested() when registerRequested != null:
+return loginRequested(_that);case AuthGoogleLoginRequested() when googleLoginRequested != null:
+return googleLoginRequested(_that);case AuthRegisterRequested() when registerRequested != null:
 return registerRequested(_that);case AuthLogoutRequested() when logoutRequested != null:
 return logoutRequested(_that);case _:
   return null;
@@ -122,10 +125,11 @@ return logoutRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String email,  String password)?  loginRequested,TResult Function( String name,  String email,  String password)?  registerRequested,TResult Function()?  logoutRequested,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String email,  String password)?  loginRequested,TResult Function()?  googleLoginRequested,TResult Function( String name,  String email,  String password)?  registerRequested,TResult Function()?  logoutRequested,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AuthLoginRequested() when loginRequested != null:
-return loginRequested(_that.email,_that.password);case AuthRegisterRequested() when registerRequested != null:
+return loginRequested(_that.email,_that.password);case AuthGoogleLoginRequested() when googleLoginRequested != null:
+return googleLoginRequested();case AuthRegisterRequested() when registerRequested != null:
 return registerRequested(_that.name,_that.email,_that.password);case AuthLogoutRequested() when logoutRequested != null:
 return logoutRequested();case _:
   return orElse();
@@ -145,10 +149,11 @@ return logoutRequested();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String email,  String password)  loginRequested,required TResult Function( String name,  String email,  String password)  registerRequested,required TResult Function()  logoutRequested,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String email,  String password)  loginRequested,required TResult Function()  googleLoginRequested,required TResult Function( String name,  String email,  String password)  registerRequested,required TResult Function()  logoutRequested,}) {final _that = this;
 switch (_that) {
 case AuthLoginRequested():
-return loginRequested(_that.email,_that.password);case AuthRegisterRequested():
+return loginRequested(_that.email,_that.password);case AuthGoogleLoginRequested():
+return googleLoginRequested();case AuthRegisterRequested():
 return registerRequested(_that.name,_that.email,_that.password);case AuthLogoutRequested():
 return logoutRequested();}
 }
@@ -164,10 +169,11 @@ return logoutRequested();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String email,  String password)?  loginRequested,TResult? Function( String name,  String email,  String password)?  registerRequested,TResult? Function()?  logoutRequested,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String email,  String password)?  loginRequested,TResult? Function()?  googleLoginRequested,TResult? Function( String name,  String email,  String password)?  registerRequested,TResult? Function()?  logoutRequested,}) {final _that = this;
 switch (_that) {
 case AuthLoginRequested() when loginRequested != null:
-return loginRequested(_that.email,_that.password);case AuthRegisterRequested() when registerRequested != null:
+return loginRequested(_that.email,_that.password);case AuthGoogleLoginRequested() when googleLoginRequested != null:
+return googleLoginRequested();case AuthRegisterRequested() when registerRequested != null:
 return registerRequested(_that.name,_that.email,_that.password);case AuthLogoutRequested() when logoutRequested != null:
 return logoutRequested();case _:
   return null;
@@ -244,6 +250,38 @@ as String,
 
 
 }
+
+/// @nodoc
+
+
+class AuthGoogleLoginRequested implements AuthEvent {
+  const AuthGoogleLoginRequested();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthGoogleLoginRequested);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AuthEvent.googleLoginRequested()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 

@@ -99,10 +99,19 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     const SizedBox(height: 12),
-                    OutlinedButton.icon(
-                      onPressed: null,
-                      icon: const Icon(Icons.g_mobiledata),
-                      label: const Text('Continue with Google'),
+                    BlocBuilder<AuthBloc, AuthState>(
+                      builder: (context, state) {
+                        final loading = state is AuthLoading;
+                        return OutlinedButton.icon(
+                          onPressed: loading
+                              ? null
+                              : () => context.read<AuthBloc>().add(
+                                    const AuthEvent.googleLoginRequested(),
+                                  ),
+                          icon: const Icon(Icons.g_mobiledata),
+                          label: const Text('Continue with Google'),
+                        );
+                      },
                     ),
                     TextButton(
                       onPressed: widget.togglePage,

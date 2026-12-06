@@ -18,6 +18,14 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
+  Future<User?> loginWithGoogle() async {
+    final userModel = await _remoteDataSource.loginWithGoogle();
+
+    return userModel.toEntity();
+  }
+
+
+  @override
   Future<User?> register({
     required String email,
     required String password,

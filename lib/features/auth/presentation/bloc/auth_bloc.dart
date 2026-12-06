@@ -10,6 +10,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthLoginRequested>(_onLogin);
     on<AuthRegisterRequested>(_onRegister);
     on<AuthLogoutRequested>(_onLogout);
+    on<AuthGoogleLoginRequested>(_onGoogleLogin);
   }
 
   final AuthRepo _authRepo;
@@ -26,14 +27,39 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
 
       if (user == null) {
-        emit(const AuthState.unauthenticated(
-          error: 'Login failed. Please try again.',
-        ));
+        emit(
+          const AuthState.unauthenticated(
+            error: 'Login failed. Please try again.',
+          ),
+        );
         return;
       }
 
       emit(AuthState.authenticated(user));
-    }on AuthException catch (ex){
+    } on AuthException catch (ex) {
+      emit(AuthState.unauthenticated(error: ex.message));
+    }
+  }
+
+  Future<void> _onGoogleLogin(
+    AuthGoogleLoginRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthState.loading());
+    try {
+      final user = await _authRepo.loginWithGoogle();
+
+      if (user == null) {
+        emit(
+          const AuthState.unauthenticated(
+            error: 'Login with google failed. Please try again.',
+          ),
+        );
+        return;
+      }
+
+      emit(AuthState.authenticated(user));
+    } on AuthException catch (ex) {
       emit(AuthState.unauthenticated(error: ex.message));
     }
   }
@@ -51,14 +77,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
 
       if (user == null) {
-        emit(const AuthState.unauthenticated(
-          error: 'Login failed. Please try again.',
-        ));
+        emit(
+          const AuthState.unauthenticated(
+            error: 'Login failed. Please try again.',
+          ),
+        );
         return;
       }
 
       emit(AuthState.authenticated(user));
-    }on AuthException catch (ex){
+    } on AuthException catch (ex) {
       emit(AuthState.unauthenticated(error: ex.message));
     }
   }

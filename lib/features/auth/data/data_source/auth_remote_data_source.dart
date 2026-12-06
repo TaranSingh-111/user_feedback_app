@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../../../core/exception/auth_exception.dart';
 import '../models/user_model.dart';
@@ -8,6 +9,7 @@ class AuthRemoteDataSource {
     : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
 
   final FirebaseAuth _firebaseAuth;
+  Future<void>? _googleSignInInitialization;
 
   Future<UserModel> login({required String email, required String password}) {
     return _guard(() async {
@@ -16,6 +18,27 @@ class AuthRemoteDataSource {
         password: password,
       );
       return _userModelFromCredential(credential);
+    });
+  }
+
+  Future<UserModel> loginWithGoogle() {
+    return _guard(() async {
+      _googleSignInInitialization ??= GoogleSignIn.instance.initialize();
+      await _googleSignInInitialization;
+
+      final googleUser = await GoogleSignIn.instance.authenticate();
+      final idToken = googleUser.authentication.idToken;
+      if (idToken == null) {
+        throw const AuthException(
+          'Google sign-in did not return an ID token. Check the Firebase OAuth setup.',
+        );
+      }
+
+      final credential = GoogleAuthProvider.credential(idToken: idToken);
+      final userCredential = await _firebaseAuth.signInWithCredential(
+        credential,
+      );
+      return _userModelFromCredential(userCredential);
     });
   }
 
@@ -65,6 +88,11 @@ class AuthRemoteDataSource {
       return await call();
     } on FirebaseAuthException catch (error) {
       throw AuthException(_messageFor(error), code: error.code);
+    } on GoogleSignInException catch (error) {
+      final message = error.code == GoogleSignInExceptionCode.canceled
+          ? 'Google sign-in was cancelled.'
+          : error.description ?? 'Google sign-in failed. Please try again.';
+      throw AuthException(message, code: error.code.name);
     } on FirebaseException catch (error) {
       throw AuthException(
         error.message ?? 'Something went wrong. Please try again.',
