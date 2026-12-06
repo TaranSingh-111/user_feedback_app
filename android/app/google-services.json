@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "551075155109",
+    "project_id": "user-feedback-app-83e6c",
+    "storage_bucket": "user-feedback-app-83e6c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:551075155109:android:c8d916e1f02216c76ed14c",
+        "android_client_info": {
+          "package_name": "com.example.user_feedback_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANEYzwYk3HCDMzKi2FOuojUs2_0WzOfMI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
