@@ -1,0 +1,25 @@
+CREATE TABLE feedbacks (
+  id TEXT NOT NULL PRIMARY KEY,
+  user_uid TEXT NOT NULL,
+  user_email TEXT,
+  user_display_name TEXT,
+  submitter_name TEXT NOT NULL,
+  submitter_email TEXT NOT NULL,
+  submitter_contact TEXT NOT NULL,
+  device_model TEXT NOT NULL,
+  issue TEXT NOT NULL,
+  description TEXT NOT NULL
+) AS FeedbackRow;
+
+CREATE TABLE feedback_media (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  feedback_id TEXT NOT NULL REFERENCES feedbacks (id) ON DELETE CASCADE,
+  local_path TEXT NOT NULL,
+  media_type TEXT NOT NULL CHECK (media_type IN ('image', 'video')),
+  file_name TEXT,
+  mime_type TEXT,
+  size_bytes INTEGER
+);
+
+CREATE INDEX feedback_media_feedback_id_idx
+  ON feedback_media (feedback_id);

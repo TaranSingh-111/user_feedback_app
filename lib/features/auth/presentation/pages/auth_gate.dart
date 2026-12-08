@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_feedback_app/features/home/presentation/pages/home_page.dart';
+
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_state.dart';
 import 'login_page.dart';
@@ -15,7 +17,7 @@ class AuthGate extends StatefulWidget {
 class _AuthGateState extends State<AuthGate> {
   bool showLoginPage = true;
 
-  void togglePages(){
+  void togglePages() {
     setState(() {
       showLoginPage = !showLoginPage;
     });
@@ -24,24 +26,14 @@ class _AuthGateState extends State<AuthGate> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(
-        builder: (context, state){
-          return switch(state) {
-
-            Authenticated(:final user) => Scaffold(
-              appBar: AppBar(title: const Text('Home')),
-              body: Center(
-                child: Text(
-                  'Welcome, ${user.displayName ?? user.email ?? 'user'}!',
-                ),
-              ),
-            ),
-
-
-            AuthInitial() || AuthLoading() || Unauthenticated()=> showLoginPage
-                ? LoginPage(togglePage: togglePages)
-                : RegisterPage(togglePage: togglePages),
-          };
-        }
+      builder: (context, state) {
+        return switch (state) {
+          Authenticated(:final user) => HomePage(user: user),
+          AuthInitial() || AuthLoading() || Unauthenticated() => showLoginPage
+              ? LoginPage(togglePage: togglePages)
+              : RegisterPage(togglePage: togglePages),
+        };
+      },
     );
   }
 }

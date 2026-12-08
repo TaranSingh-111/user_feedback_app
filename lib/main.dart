@@ -6,15 +6,31 @@ import 'features/auth/data/data_source/auth_remote_data_source.dart';
 import 'features/auth/data/repo/auth_repo_impl.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/pages/auth_gate.dart';
+import 'features/feedback/data/data_source/feedback_local_data_source.dart';
+import 'features/feedback/data/database/feedback_database.dart';
+import 'features/feedback/data/repo/feedback_repo_impl.dart';
+import 'features/feedback/presentation/bloc/feedback_bloc.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
 
   final authRemoteDataSource = AuthRemoteDataSource();
+  final feedbackDatabase = FeedbackDatabase();
+  final feedbackLocalDataSource =
+      FeedbackLocalDataSource(feedbackDatabase);
+  final feedbackRepo = FeedbackRepoImpl(feedbackLocalDataSource);
+
   runApp(
-    BlocProvider(
-      create: (_) => AuthBloc(AuthRepoImpl(authRemoteDataSource)),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => AuthBloc(AuthRepoImpl(authRemoteDataSource)),
+        ),
+        BlocProvider(
+          create: (_) => FeedbackBloc(feedbackRepo: feedbackRepo),
+        ),
+      ],
       child: const MyApp(),
     ),
   );
