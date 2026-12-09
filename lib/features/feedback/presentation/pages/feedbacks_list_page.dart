@@ -58,8 +58,34 @@ class _FeedbacksListPageState extends State<FeedbacksListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Feedback')),
-      body: BlocBuilder<FeedbackBloc, FeedbackState>(
+      appBar: AppBar(
+        title: const Text('Feedback'),
+        actions: [
+          IconButton(
+            tooltip: 'Export feedback to device',
+            onPressed: () => context
+                .read<FeedbackBloc>()
+                .add(const FeedbackEvent.exportFeedbacks()),
+            icon: const Icon(Icons.file_download_outlined),
+          ),
+        ],
+      ),
+      body: BlocListener<FeedbackBloc, FeedbackState>(
+        listenWhen: (previous, current) =>
+            previous.operationStatus != current.operationStatus &&
+            (current.operationStatus == OperationStatus.success ||
+                current.operationStatus == OperationStatus.error),
+        listener: (context, state) {
+          final message = state.operationStatus == OperationStatus.error
+              ? state.operationErrorMessage
+              : state.successMessage;
+          if (message != null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(message)),
+            );
+          }
+        },
+        child: BlocBuilder<FeedbackBloc, FeedbackState>(
         builder: (context, state) {
           if (state.listStatus == LoadStatus.loading &&
               state.feedbacks.isEmpty) {
@@ -131,6 +157,7 @@ class _FeedbacksListPageState extends State<FeedbacksListPage> {
             ),
           );
         },
+        ),
       ),
     );
   }

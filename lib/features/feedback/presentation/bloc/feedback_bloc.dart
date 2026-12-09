@@ -130,12 +130,12 @@ class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
       ),
     );
     try {
-      await _feedbackRepo.exportFeedbacks();
+      final exportPath = await _feedbackRepo.exportFeedbacks();
       emit(
         state.copyWith(
           operationStatus: OperationStatus.success,
           operationErrorMessage: null,
-          successMessage: 'Feedback exported',
+          successMessage: 'Feedback saved to $exportPath',
         ),
       );
     } catch (error) {

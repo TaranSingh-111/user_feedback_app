@@ -1,5 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:user_feedback_app/features/feedback/data/data_source/device_media_picker.dart';
 import 'package:user_feedback_app/features/feedback/data/data_source/device_media_storage.dart';
 import 'package:user_feedback_app/features/feedback/data/data_source/feedback_local_data_source.dart';
@@ -84,7 +87,30 @@ class FeedbackRepoImpl implements FeedbackRepo {
       ),
     ];
 
-    return rows.map((row) => row.map(_escapeCsv).join(',')).join('\r\n');
+    final csv = rows.map((row) => row.map(_escapeCsv).join(',')).join('\r\n');
+    final String exportBasePath;
+    if (Platform.isAndroid) {
+      final mediaDirectoryPath = await const MethodChannel(
+        'user_feedback_app/storage',
+      ).invokeMethod<String>('getExternalMediaDirectory');
+      if (mediaDirectoryPath == null) {
+        throw StateError('Android external media directory is unavailable.');
+      }
+      exportBasePath = mediaDirectoryPath;
+    } else {
+      exportBasePath = (await getApplicationDocumentsDirectory()).path;
+    }
+    final exportDirectory = Directory(
+      '$exportBasePath${Platform.pathSeparator}feedback_exports',
+    );
+    await exportDirectory.create(recursive: true);
+
+    final timestamp = DateTime.now().toIso8601String().replaceAll(':', '-');
+    final file = File(
+      '${exportDirectory.path}${Platform.pathSeparator}feedback_$timestamp.csv',
+    );
+    await file.writeAsString(csv, flush: true);
+    return file.path;
   }
 
   @override
