@@ -63,6 +63,11 @@ class AuthRemoteDataSource {
     });
   }
 
+  Future<UserModel?> getCurrentUser() async {
+    final user = await _firebaseAuth.authStateChanges().first;
+    return user == null ? null : _userModelFromFirebaseUser(user);
+  }
+
   Future<void> logout() {
     return _guard(_firebaseAuth.signOut);
   }

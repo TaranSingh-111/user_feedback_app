@@ -40,5 +40,11 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
+  Future<User?> getCurrentUser() async {
+    final userModel = await _remoteDataSource.getCurrentUser();
+    return userModel?.toEntity();
+  }
+
+  @override
   Future<void> logout() => _remoteDataSource.logout();
 }

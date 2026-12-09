@@ -16,6 +16,8 @@ Future<void> main() async {
   await Firebase.initializeApp();
 
   final authRemoteDataSource = AuthRemoteDataSource();
+  final authRepo = AuthRepoImpl(authRemoteDataSource);
+  final currentUser = await authRepo.getCurrentUser();
   final feedbackDatabase = FeedbackDatabase();
   final feedbackLocalDataSource =
       FeedbackLocalDataSource(feedbackDatabase);
@@ -25,7 +27,7 @@ Future<void> main() async {
     MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) => AuthBloc(AuthRepoImpl(authRemoteDataSource)),
+          create: (_) => AuthBloc(authRepo, currentUser: currentUser),
         ),
         BlocProvider(
           create: (_) => FeedbackBloc(feedbackRepo: feedbackRepo),

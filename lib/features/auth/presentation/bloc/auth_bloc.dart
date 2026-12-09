@@ -1,12 +1,18 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:user_feedback_app/core/exception/auth_exception.dart';
+import 'package:user_feedback_app/features/auth/domain/entities/user.dart';
 import 'package:user_feedback_app/features/auth/domain/repo/auth_repo.dart';
 
 import 'auth_event.dart';
 import 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc(this._authRepo) : super(const AuthState.initial()) {
+  AuthBloc(this._authRepo, {required User? currentUser})
+    : super(
+        currentUser == null
+            ? const AuthState.unauthenticated()
+            : AuthState.authenticated(currentUser),
+      ) {
     on<AuthLoginRequested>(_onLogin);
     on<AuthRegisterRequested>(_onRegister);
     on<AuthLogoutRequested>(_onLogout);

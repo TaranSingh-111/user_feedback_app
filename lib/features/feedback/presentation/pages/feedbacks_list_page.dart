@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_feedback_app/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:user_feedback_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:user_feedback_app/features/feedback/domain/entities/feedback.dart'
     as feedback_entity;
 import 'package:user_feedback_app/features/feedback/presentation/bloc/feedback_bloc.dart';
@@ -67,6 +69,13 @@ class _FeedbacksListPageState extends State<FeedbacksListPage> {
                 .read<FeedbackBloc>()
                 .add(const FeedbackEvent.exportFeedbacks()),
             icon: const Icon(Icons.file_download_outlined),
+          ),
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: () => context
+                .read<AuthBloc>()
+                .add(const AuthEvent.logoutRequested()),
+            icon: const Icon(Icons.logout),
           ),
         ],
       ),

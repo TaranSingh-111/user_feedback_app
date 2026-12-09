@@ -7,5 +7,7 @@ abstract class AuthRepo {
 
   Future<User?> register({required String email, required String password, required String name});
 
+  Future<User?> getCurrentUser();
+
   Future<void> logout();
 }
