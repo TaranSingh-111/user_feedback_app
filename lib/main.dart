@@ -10,6 +10,7 @@ import 'features/feedback/data/data_source/feedback_local_data_source.dart';
 import 'features/feedback/data/database/feedback_database.dart';
 import 'features/feedback/data/repo/feedback_repo_impl.dart';
 import 'features/feedback/presentation/bloc/feedback_bloc.dart';
+import 'core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,7 +46,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'User Feedback',
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      theme: AppTheme.light,
       home: const AuthGate(),
     );
   }
