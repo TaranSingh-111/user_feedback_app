@@ -4,13 +4,18 @@ A Flutter app for collecting, reviewing, and exporting user feedback. The guided
 
 ## Screenshots
 
-| Submitter details | Issue details | Media |
-| --- | --- | --- |
-| ![Submitter details, step 1](assets/screenshots/1.jpeg) | ![Issue details, step 2](assets/screenshots/2.jpeg) | ![Media collection, step 3](assets/screenshots/3.jpeg) |
-
-| Review | Confirmation |
-| --- | --- |
-| ![Feedback review, step 4](assets/screenshots/4.jpeg) | ![Thank-you screen, step 5](assets/screenshots/5.jpeg) |
+<table>
+  <tr>
+    <td align="center"><strong>Submitter details</strong><br><img src="assets/screenshots/1.jpeg" alt="Submitter details, step 1" width="320"></td>
+    <td align="center"><strong>Issue details</strong><br><img src="assets/screenshots/2.jpeg" alt="Issue details, step 2" width="320"></td>
+    <td align="center"><strong>Media collection</strong><br><img src="assets/screenshots/3.jpeg" alt="Media collection, step 3" width="320"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Review</strong><br><img src="assets/screenshots/4.jpeg" alt="Feedback review, step 4" width="320"></td>
+    <td align="center"><strong>Confirmation</strong><br><img src="assets/screenshots/5.jpeg" alt="Thank-you screen, step 5" width="320"></td>
+    <td align="center"><strong>Feedback list</strong><br><img src="assets/screenshots/6.jpeg" alt="Feedback list" width="320"></td>
+  </tr>
+</table>
 
 ## Features
 
