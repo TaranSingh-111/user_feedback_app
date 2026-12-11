@@ -32,38 +32,84 @@ class _FeedbackDetailsPageState extends State<FeedbackDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Feedback details')),
-      body: BlocBuilder<FeedbackBloc, FeedbackState>(
-        builder: (context, state) {
-          final selected = state.selectedFeedback;
-          final isSelectedFeedback = selected?.id == widget.feedbackId;
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 480),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        tooltip: 'Back',
+                        onPressed: () => Navigator.of(context).maybePop(),
+                        icon: const Icon(Icons.arrow_back, size: 20),
+                        style: IconButton.styleFrom(
+                          fixedSize: const Size(40, 40),
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerLow,
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.outlineVariant,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        'Feedback details',
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: BlocBuilder<FeedbackBloc, FeedbackState>(
+                builder: (context, state) {
+                  final selected = state.selectedFeedback;
+                  final isSelectedFeedback = selected?.id == widget.feedbackId;
 
-          if (state.detailStatus == LoadStatus.initial ||
-              state.detailStatus == LoadStatus.loading) {
-            return const Center(child: CircularProgressIndicator());
-          }
+                  if (state.detailStatus == LoadStatus.initial ||
+                      state.detailStatus == LoadStatus.loading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
 
-          if (state.detailStatus == LoadStatus.error) {
-            return _DetailsMessage(
-              icon: Icons.error_outline,
-              message: state.detailErrorMessage ?? 'Could not load feedback.',
-              actionLabel: 'Try again',
-              onAction: _loadFeedback,
-            );
-          }
+                  if (state.detailStatus == LoadStatus.error) {
+                    return _DetailsMessage(
+                      icon: Icons.error_outline,
+                      message:
+                          state.detailErrorMessage ??
+                          'Could not load feedback.',
+                      actionLabel: 'Try again',
+                      onAction: _loadFeedback,
+                    );
+                  }
 
-          if (selected == null) {
-            return const _DetailsMessage(
-              icon: Icons.search_off_outlined,
-              message: 'Feedback not found.',
-            );
-          }
-          if (!isSelectedFeedback) {
-            return const Center(child: CircularProgressIndicator());
-          }
+                  if (selected == null) {
+                    return const _DetailsMessage(
+                      icon: Icons.search_off_outlined,
+                      message: 'Feedback not found.',
+                    );
+                  }
+                  if (!isSelectedFeedback) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
 
-          return _FeedbackDetails(feedback: selected);
-        },
+                  return _FeedbackDetails(feedback: selected);
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -76,52 +122,60 @@ class _FeedbackDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Text(feedback.issue, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 20),
-        _DetailSection(
-          title: 'Submitter',
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 480),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
           children: [
-            _DetailRow(label: 'Name', value: feedback.submitter.name),
-            _DetailRow(label: 'Email', value: feedback.submitter.email),
-            _DetailRow(label: 'Contact', value: feedback.submitter.contact),
-          ],
-        ),
-        const SizedBox(height: 16),
-        _DetailSection(
-          title: 'Issue',
-          children: [
-            _DetailRow(label: 'Device model', value: feedback.deviceModel),
-            _DetailRow(label: 'Issue', value: feedback.issue),
-            _DetailRow(label: 'Description', value: feedback.description),
-          ],
-        ),
-        const SizedBox(height: 16),
-        _DetailSection(
-          title: 'Account',
-          children: [
-            _DetailRow(label: 'User ID', value: feedback.user.uid),
-            _DetailRow(label: 'Email', value: feedback.user.email ?? '—'),
-            _DetailRow(
-              label: 'Display name',
-              value: feedback.user.displayName ?? '—',
+            Text(
+              feedback.issue,
+              style: Theme.of(context).textTheme.headlineLarge,
             ),
+            const SizedBox(height: 20),
+            _DetailSection(
+              title: 'Submitter',
+              children: [
+                _DetailRow(label: 'Name', value: feedback.submitter.name),
+                _DetailRow(label: 'Email', value: feedback.submitter.email),
+                _DetailRow(label: 'Contact', value: feedback.submitter.contact),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _DetailSection(
+              title: 'Issue',
+              children: [
+                _DetailRow(label: 'Device model', value: feedback.deviceModel),
+                _DetailRow(label: 'Issue', value: feedback.issue),
+                _DetailRow(label: 'Description', value: feedback.description),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _DetailSection(
+              title: 'Account',
+              children: [
+                _DetailRow(label: 'User ID', value: feedback.user.uid),
+                _DetailRow(label: 'Email', value: feedback.user.email ?? '—'),
+                _DetailRow(
+                  label: 'Display name',
+                  value: feedback.user.displayName ?? '—',
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _DetailSection(
+              title: 'Attachments (${feedback.media.length})',
+              children: feedback.media.isEmpty
+                  ? [const Text('No media attached.')]
+                  : feedback.media
+                        .map((media) => _MediaDetails(media: media))
+                        .toList(),
+            ),
+            const SizedBox(height: 12),
+            _DetailRow(label: 'Feedback ID', value: feedback.id),
           ],
         ),
-        const SizedBox(height: 16),
-        _DetailSection(
-          title: 'Attachments (${feedback.media.length})',
-          children: feedback.media.isEmpty
-              ? [const Text('No media attached.')]
-              : feedback.media
-                  .map((media) => _MediaDetails(media: media))
-                  .toList(),
-        ),
-        const SizedBox(height: 16),
-        _DetailRow(label: 'Feedback ID', value: feedback.id),
-      ],
+      ),
     );
   }
 }
@@ -134,7 +188,14 @@ class _DetailSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Card.outlined(
+      color: colors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: colors.outlineVariant),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -165,7 +226,7 @@ class _DetailRow extends StatelessWidget {
         children: [
           Text(label, style: Theme.of(context).textTheme.labelMedium),
           const SizedBox(height: 2),
-          SelectableText(value),
+          SelectableText(value, style: Theme.of(context).textTheme.bodyMedium),
         ],
       ),
     );
@@ -182,14 +243,15 @@ class _MediaDetails extends StatelessWidget {
     final icon = media.type == FeedbackMediaType.image
         ? Icons.image_outlined
         : Icons.videocam_outlined;
-    final title = media.fileName ?? media.localPath.split(RegExp(r'[/\\]')).last;
+    final title =
+        media.fileName ?? media.localPath.split(RegExp(r'[/\\]')).last;
     final size = media.sizeBytes == null
         ? 'Unknown size'
         : '${(media.sizeBytes! / (1024 * 1024)).toStringAsFixed(2)} MB';
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: Icon(icon),
+      leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -228,7 +290,7 @@ class _DetailsMessage extends StatelessWidget {
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               OutlinedButton(onPressed: onAction, child: Text(actionLabel!)),
             ],
           ],

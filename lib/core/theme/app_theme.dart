@@ -159,90 +159,99 @@ class AppTheme {
   );
 
   static TextTheme get textTheme => const TextTheme(
-        displayLarge: TextStyle(
-          fontFamily: AppFonts.display,
-          fontSize: 40,
-          height: 1.1,
-          letterSpacing: -0.75,
-          fontWeight: FontWeight.w700,
+    displayLarge: TextStyle(
+      fontFamily: AppFonts.display,
+      fontSize: 40,
+      height: 1.1,
+      letterSpacing: -0.75,
+      fontWeight: FontWeight.w700,
+    ),
+    displayMedium: TextStyle(
+      fontFamily: AppFonts.display,
+      fontSize: 30,
+      height: 1.2,
+      letterSpacing: -0.5,
+      fontWeight: FontWeight.w700,
+    ),
+    headlineLarge: TextStyle(
+      fontFamily: AppFonts.display,
+      fontSize: 28,
+      height: 34 / 28,
+      letterSpacing: -0.4,
+      fontWeight: FontWeight.w700,
+    ),
+    headlineMedium: TextStyle(
+      fontFamily: AppFonts.display,
+      fontSize: 22,
+      height: 28 / 22,
+      letterSpacing: -0.2,
+      fontWeight: FontWeight.w600,
+    ),
+    titleMedium: TextStyle(
+      fontFamily: AppFonts.body,
+      fontSize: 16,
+      height: 22 / 16,
+      fontWeight: FontWeight.w600,
+    ),
+    bodyLarge: TextStyle(fontFamily: AppFonts.body, fontSize: 16, height: 1.5),
+    bodyMedium: TextStyle(fontFamily: AppFonts.body, fontSize: 14, height: 1.5),
+    bodySmall: TextStyle(
+      fontFamily: AppFonts.monospace,
+      fontSize: 12,
+      height: 16 / 12,
+      fontWeight: FontWeight.w500,
+    ),
+    labelLarge: TextStyle(
+      fontFamily: AppFonts.body,
+      fontSize: 15,
+      height: 20 / 15,
+      letterSpacing: 0.1,
+      fontWeight: FontWeight.w600,
+    ),
+    labelMedium: TextStyle(
+      fontFamily: AppFonts.body,
+      fontSize: 13,
+      height: 18 / 13,
+      letterSpacing: 0.1,
+      fontWeight: FontWeight.w500,
+    ),
+    labelSmall: TextStyle(
+      fontFamily: AppFonts.body,
+      fontSize: 11,
+      height: 16 / 11,
+      letterSpacing: 0.2,
+      fontWeight: FontWeight.w500,
+    ),
+  );
+
+  static SnackBarThemeData _snackBarTheme(ColorScheme scheme) =>
+      SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: scheme.inverseSurface,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: scheme.onInverseSurface,
         ),
-        displayMedium: TextStyle(
-          fontFamily: AppFonts.display,
-          fontSize: 30,
-          height: 1.2,
-          letterSpacing: -0.5,
-          fontWeight: FontWeight.w700,
-        ),
-        headlineLarge: TextStyle(
-          fontFamily: AppFonts.display,
-          fontSize: 28,
-          height: 34 / 28,
-          letterSpacing: -0.4,
-          fontWeight: FontWeight.w700,
-        ),
-        headlineMedium: TextStyle(
-          fontFamily: AppFonts.display,
-          fontSize: 22,
-          height: 28 / 22,
-          letterSpacing: -0.2,
-          fontWeight: FontWeight.w600,
-        ),
-        titleMedium: TextStyle(
-          fontFamily: AppFonts.body,
-          fontSize: 16,
-          height: 22 / 16,
-          fontWeight: FontWeight.w600,
-        ),
-        bodyLarge: TextStyle(
-          fontFamily: AppFonts.body,
-          fontSize: 16,
-          height: 1.5,
-        ),
-        bodyMedium: TextStyle(
-          fontFamily: AppFonts.body,
-          fontSize: 14,
-          height: 1.5,
-        ),
-        bodySmall: TextStyle(
-          fontFamily: AppFonts.monospace,
-          fontSize: 12,
-          height: 16 / 12,
-          fontWeight: FontWeight.w500,
-        ),
-        labelLarge: TextStyle(
-          fontFamily: AppFonts.body,
-          fontSize: 15,
-          height: 20 / 15,
-          letterSpacing: 0.1,
-          fontWeight: FontWeight.w600,
-        ),
-        labelMedium: TextStyle(
-          fontFamily: AppFonts.body,
-          fontSize: 13,
-          height: 18 / 13,
-          letterSpacing: 0.1,
-          fontWeight: FontWeight.w500,
-        ),
-        labelSmall: TextStyle(
-          fontFamily: AppFonts.body,
-          fontSize: 11,
-          height: 16 / 11,
-          letterSpacing: 0.2,
-          fontWeight: FontWeight.w500,
+        actionTextColor: scheme.inversePrimary,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: scheme.outlineVariant),
         ),
       );
 
   static ThemeData get light => ThemeData(
-        colorScheme: lightColorScheme,
-        fontFamily: AppFonts.body,
-        textTheme: textTheme,
-        useMaterial3: true,
-      );
+    colorScheme: lightColorScheme,
+    fontFamily: AppFonts.body,
+    textTheme: textTheme,
+    snackBarTheme: _snackBarTheme(lightColorScheme),
+    useMaterial3: true,
+  );
 
   static ThemeData get dark => ThemeData(
-        colorScheme: darkColorScheme,
-        fontFamily: AppFonts.body,
-        textTheme: textTheme,
-        useMaterial3: true,
-      );
+    colorScheme: darkColorScheme,
+    fontFamily: AppFonts.body,
+    textTheme: textTheme,
+    snackBarTheme: _snackBarTheme(darkColorScheme),
+    useMaterial3: true,
+  );
 }

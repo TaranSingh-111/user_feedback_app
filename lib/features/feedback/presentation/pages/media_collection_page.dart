@@ -7,6 +7,7 @@ import 'package:user_feedback_app/features/feedback/presentation/bloc/feedback_b
 import 'package:user_feedback_app/features/feedback/presentation/bloc/feedback_event.dart';
 import 'package:user_feedback_app/features/feedback/presentation/bloc/feedback_state.dart';
 import 'package:user_feedback_app/features/feedback/presentation/pages/feedback_review_page.dart';
+import 'package:user_feedback_app/features/feedback/presentation/widgets/feedback_progress_header.dart';
 
 class MediaCollectionPage extends StatelessWidget {
   const MediaCollectionPage({
@@ -25,147 +26,218 @@ class MediaCollectionPage extends StatelessWidget {
     return BlocBuilder<FeedbackBloc, FeedbackState>(
       builder: (context, state) {
         final media = state.selectedMedia;
-        final imageCount =
-            media.where((item) => item.type == FeedbackMediaType.image).length;
-        final videoCount =
-            media.where((item) => item.type == FeedbackMediaType.video).length;
+        final imageCount = media
+            .where((item) => item.type == FeedbackMediaType.image)
+            .length;
+        final videoCount = media
+            .where((item) => item.type == FeedbackMediaType.video)
+            .length;
         final isSaving = state.operationStatus == OperationStatus.loading;
         final isPicking = state.mediaStatus == OperationStatus.loading;
 
         return Scaffold(
-          appBar: AppBar(title: const Text('Add media')),
           body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: ListView(
-                        padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                FeedbackProgressHeader(
+                  currentStep: 3,
+                  onBack: () {
+                    Navigator.of(context).maybePop();
+                  },
+                ),
+                Expanded(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: Column(
                         children: [
-                          Text(
-                            'Add photos or videos',
-                            style: Theme.of(context).textTheme.headlineSmall,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'Attach media to help explain the issue. You can also continue without attachments.',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                          const SizedBox(height: 24),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _AddMediaCard(
-                                  icon: Icons.image_outlined,
-                                  label: 'Add images',
-                                  onPressed: isPicking || isSaving
-                                      ? null
-                                      : () => context.read<FeedbackBloc>().add(
-                                            const FeedbackEvent.pickImages(),
-                                          ),
+                          Expanded(
+                            child: ListView(
+                              padding: const EdgeInsets.fromLTRB(
+                                20,
+                                24,
+                                20,
+                                20,
+                              ),
+                              children: [
+                                Text(
+                                  'Add photos or videos',
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.headlineLarge,
                                 ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: _AddMediaCard(
-                                  icon: Icons.videocam_outlined,
-                                  label: 'Add videos',
-                                  onPressed: isPicking || isSaving
-                                      ? null
-                                      : () => context.read<FeedbackBloc>().add(
-                                            const FeedbackEvent.pickVideo(),
-                                          ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  'Attach media to help explain the issue. You can also continue without attachments.',
+                                  style: Theme.of(context).textTheme.bodyMedium,
                                 ),
-                              ),
-                            ],
-                          ),
-                          if (isPicking) ...[
-                            const SizedBox(height: 16),
-                            const LinearProgressIndicator(),
-                          ],
-                          if (state.mediaErrorMessage != null) ...[
-                            const SizedBox(height: 12),
-                            Text(
-                              state.mediaErrorMessage!,
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.error,
-                              ),
+                                const SizedBox(height: 24),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: _AddMediaCard(
+                                        icon: Icons.image_outlined,
+                                        label: 'Add images',
+                                        onPressed: isPicking || isSaving
+                                            ? null
+                                            : () => context
+                                                  .read<FeedbackBloc>()
+                                                  .add(
+                                                    const FeedbackEvent.pickImages(),
+                                                  ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: _AddMediaCard(
+                                        icon: Icons.videocam_outlined,
+                                        label: 'Add videos',
+                                        onPressed: isPicking || isSaving
+                                            ? null
+                                            : () => context
+                                                  .read<FeedbackBloc>()
+                                                  .add(
+                                                    const FeedbackEvent.pickVideo(),
+                                                  ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                if (isPicking) ...[
+                                  const SizedBox(height: 16),
+                                  LinearProgressIndicator(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                    backgroundColor: Theme.of(
+                                      context,
+                                    ).colorScheme.surfaceContainerHigh,
+                                  ),
+                                ],
+                                if (state.mediaErrorMessage != null) ...[
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    state.mediaErrorMessage!,
+                                    style: TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.error,
+                                    ),
+                                  ),
+                                ],
+                                const SizedBox(height: 24),
+                                Row(
+                                  children: [
+                                    Text(
+                                      'Attachments',
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.titleMedium,
+                                    ),
+                                    const Spacer(),
+                                    Text(
+                                      '$imageCount images · $videoCount videos',
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+                                if (media.isEmpty)
+                                  const _EmptyMediaCard()
+                                else
+                                  ...media.map(
+                                    (item) => Padding(
+                                      padding: const EdgeInsets.only(bottom: 8),
+                                      child: _MediaRow(
+                                        media: item,
+                                        onRemove: isSaving
+                                            ? null
+                                            : () => context
+                                                  .read<FeedbackBloc>()
+                                                  .add(
+                                                    FeedbackEvent.removeSelectedMedia(
+                                                      localPath: item.localPath,
+                                                    ),
+                                                  ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
-                          ],
-                          const SizedBox(height: 24),
-                          Row(
-                            children: [
-                              Text(
-                                'Attachments',
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                              const Spacer(),
-                              Text(
-                                '$imageCount images · $videoCount videos',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
                           ),
-                          const SizedBox(height: 12),
-                          if (media.isEmpty)
-                            const _EmptyMediaCard()
-                          else
-                            ...media.map(
-                              (item) => Padding(
-                                padding: const EdgeInsets.only(bottom: 8),
-                                child: _MediaRow(
-                                  media: item,
-                                  onRemove: isSaving
-                                      ? null
-                                      : () => context.read<FeedbackBloc>().add(
-                                            FeedbackEvent.removeSelectedMedia(
-                                              localPath: item.localPath,
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: FilledButton(
+                                onPressed: isPicking || isSaving
+                                    ? null
+                                    : () {
+                                        final completedFeedback = feedback
+                                            .copyWith(media: media);
+                                        final continueCallback = onContinue;
+                                        if (continueCallback != null) {
+                                          continueCallback(completedFeedback);
+                                          return;
+                                        }
+
+                                        final bloc = context
+                                            .read<FeedbackBloc>();
+                                        Navigator.of(context).push(
+                                          MaterialPageRoute<void>(
+                                            builder: (_) => BlocProvider.value(
+                                              value: bloc,
+                                              child: FeedbackReviewPage(
+                                                feedback: completedFeedback,
+                                                onFinish: onFinish,
+                                              ),
                                             ),
                                           ),
+                                        );
+                                      },
+                                style: FilledButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 16,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'Continue to review',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelLarge
+                                          ?.copyWith(
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onPrimary,
+                                          ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Icon(
+                                      Icons.arrow_forward,
+                                      size: 20,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimary,
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
+                          ),
                         ],
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          onPressed: isPicking || isSaving
-                              ? null
-                              : () {
-                                  final completedFeedback =
-                                      feedback.copyWith(media: media);
-                                  final continueCallback = onContinue;
-                                  if (continueCallback != null) {
-                                    continueCallback(completedFeedback);
-                                    return;
-                                  }
-
-                                  final bloc = context.read<FeedbackBloc>();
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute<void>(
-                                      builder: (_) => BlocProvider.value(
-                                        value: bloc,
-                                        child: FeedbackReviewPage(
-                                          feedback: completedFeedback,
-                                          onFinish: onFinish,
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                          child: const Text('Continue to review'),
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         );
@@ -189,11 +261,15 @@ class _AddMediaCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
       onPressed: onPressed,
-      icon: Icon(icon),
-      label: Text(label),
+      icon: Icon(icon, color: Theme.of(context).colorScheme.primary),
+      label: Text(label, style: Theme.of(context).textTheme.labelLarge),
       style: OutlinedButton.styleFrom(
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
         padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
         alignment: Alignment.center,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     );
   }

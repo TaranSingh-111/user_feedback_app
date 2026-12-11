@@ -15,14 +15,23 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
 
+  Widget _tabNavigator(Widget initialPage) {
+    return Navigator(
+      onGenerateRoute: (settings) => MaterialPageRoute<void>(
+        settings: settings,
+        builder: (_) => initialPage,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
         children: [
-          FeedbackFlowPage(user: widget.user),
-          const FeedbacksListPage(),
+          _tabNavigator(FeedbackFlowPage(user: widget.user)),
+          _tabNavigator(const FeedbacksListPage()),
         ],
       ),
       bottomNavigationBar: NavigationBar(
