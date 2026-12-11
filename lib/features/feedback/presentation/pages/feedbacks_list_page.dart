@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:user_feedback_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:user_feedback_app/features/auth/presentation/bloc/auth_event.dart';
@@ -19,6 +20,45 @@ class FeedbacksListPage extends StatefulWidget {
 }
 
 class _FeedbacksListPageState extends State<FeedbacksListPage> {
+  final LocalAuthentication _localAuthentication = LocalAuthentication();
+  bool _isVerifyingExport = false;
+
+  Future<void> _verifyAndExport() async {
+    if (_isVerifyingExport) return;
+    setState(() => _isVerifyingExport = true);
+
+    try {
+      final canCheckBiometrics = await _localAuthentication.canCheckBiometrics;
+      final availableBiometrics = await _localAuthentication.getAvailableBiometrics();
+      if (!canCheckBiometrics || availableBiometrics.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Set up fingerprint verification on this device to export feedback.'),
+            ),
+          );
+        }
+        return;
+      }
+
+      final authenticated = await _localAuthentication.authenticate(
+        localizedReason: 'Verify your identity to export feedback',
+        options: const AuthenticationOptions(biometricOnly: true),
+      );
+      if (authenticated && mounted) {
+        context.read<FeedbackBloc>().add(const FeedbackEvent.exportFeedbacks());
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Biometric verification failed. Please try again.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isVerifyingExport = false);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -58,9 +98,7 @@ class _FeedbacksListPageState extends State<FeedbacksListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.read<FeedbackBloc>().add(
-          const FeedbackEvent.exportFeedbacks(),
-        ),
+        onPressed: _isVerifyingExport ? null : _verifyAndExport,
         tooltip: 'Export feedback to device',
         icon: Icon(
           Icons.file_download_outlined,
