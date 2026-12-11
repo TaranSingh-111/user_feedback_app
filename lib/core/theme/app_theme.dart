@@ -79,8 +79,49 @@ class AppFonts {
   static const monospace = 'Fira Code';
 }
 
+class _SmoothPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _SmoothPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.of(context).disableAnimations) return child;
+
+    final curvedAnimation = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    final slideAnimation = Tween<Offset>(
+      begin: const Offset(0.04, 0),
+      end: Offset.zero,
+    ).animate(curvedAnimation);
+
+    return FadeTransition(
+      opacity: curvedAnimation,
+      child: SlideTransition(position: slideAnimation, child: child),
+    );
+  }
+}
+
 class AppTheme {
   const AppTheme._();
+
+  static const _pageTransitionsTheme = PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: _SmoothPageTransitionsBuilder(),
+      TargetPlatform.iOS: _SmoothPageTransitionsBuilder(),
+      TargetPlatform.macOS: _SmoothPageTransitionsBuilder(),
+      TargetPlatform.windows: _SmoothPageTransitionsBuilder(),
+      TargetPlatform.linux: _SmoothPageTransitionsBuilder(),
+      TargetPlatform.fuchsia: _SmoothPageTransitionsBuilder(),
+    },
+  );
 
   static const ColorScheme lightColorScheme = ColorScheme(
     brightness: Brightness.light,
@@ -244,6 +285,7 @@ class AppTheme {
     fontFamily: AppFonts.body,
     textTheme: textTheme,
     snackBarTheme: _snackBarTheme(lightColorScheme),
+    pageTransitionsTheme: _pageTransitionsTheme,
     useMaterial3: true,
   );
 
@@ -252,6 +294,7 @@ class AppTheme {
     fontFamily: AppFonts.body,
     textTheme: textTheme,
     snackBarTheme: _snackBarTheme(darkColorScheme),
+    pageTransitionsTheme: _pageTransitionsTheme,
     useMaterial3: true,
   );
 }
